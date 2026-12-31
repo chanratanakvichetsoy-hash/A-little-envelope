@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something For My Only Girlfriend ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Nunito', sans-serif;
+    color: #765264;
+    background: linear-gradient(
+        135deg,
+        #ffe1ed,
+        #fff0f3,
+        #f4e3ff,
+        #ffe9ef
+    );
+    background-size: 300% 300%;
+    animation: backgroundMove 12s ease infinite;
+}
+
+@keyframes backgroundMove {
+    0%,100% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+}
+
+/* Floating decorations */
+
+.float {
+    position: fixed;
+    bottom: -50px;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatUp linear forwards;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {opacity: .8;}
+    85% {opacity: .8;}
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.sparkle {
+    position: fixed;
+    color: white;
+    text-shadow: 0 0 10px #f2a5c0;
+    animation: twinkle 2s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes twinkle {
+    from {opacity: .25; transform: scale(.7);}
+    to {opacity: 1; transform: scale(1.3);}
+}
+
+/* Main layout */
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(92%, 680px);
+    margin: auto;
+    padding: 55px 0;
+    text-align: center;
+}
+
+.top-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #c17c9c;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(48px, 10vw, 76px);
+    color: #d66e98;
+    text-shadow: 2px 4px 15px #ffffff;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #a97892;
+    margin-bottom: 35px;
+}
+
+/* Envelope */
+
+.envelope-area {
+    margin: 30px auto 45px;
+    cursor: pointer;
+    width: 190px;
+}
+
+.envelope {
+    position: relative;
+    width: 170px;
+    height: 115px;
+    margin: auto;
+    background: #f5a9c2;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px #d88ba866;
+    transition: transform .4s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px) rotate(-3deg);
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 85px solid transparent;
+    border-right: 85px solid transparent;
+    border-top: 65px solid #e98eae;
+    z-index: 3;
+    transform-origin: top;
+    transition: transform .7s;
+}
+
+.envelope.open:before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope:after {
+    content: "♥";
+    position: absolute;
+    top: 46px;
+    left: 68px;
+    font-size: 34px;
+    color: white;
+    z-index: 4;
+}
+
+.envelope-text {
+    margin-top: 18px;
+    color: #b36e8c;
+    font-size: 13px;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    50% {opacity: .5;}
+}
+
+/* Letter */
+
+.letter {
+    display: none;
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(12px);
+    padding: clamp(25px, 6vw, 48px);
+    border: 2px solid white;
+    border-radius: 28px;
+    box-shadow: 0 20px 65px #b9759430;
+    text-align: left;
+    animation: appear 1s ease forwards;
+}
+
+.letter.show {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #d66e98;
+    font-size: 37px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 20px;
+    color: #79596d;
+}
+
+.divider {
+    text-align: center;
+    color: #e58dab;
+    font-size: 22px;
+    margin: 25px 0;
+}
+
+.closing {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 29px;
+    color: #d66e98;
+    margin-top: 30px;
+}
+
+.signature {
+    text-align: center;
+    margin-top: 12px;
+    color: #a97892;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.footer {
+    margin-top: 35px;
+    color: #bd8099;
+    font-size: 12px;
+}
+
+/* Final message */
+
+.final-note {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 20px;
+    background: #fff0f5;
+    text-align: center;
+    color: #c16e91;
+    line-height: 1.8;
+}
+
+.final-note strong {
+    font-family: 'Dancing Script', cursive;
+    font-size: 27px;
+}
+
+/* Mobile */
+
+@media(max-width:480px) {
+    .container {padding: 35px 0;}
+    .letter p {font-size: 14px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-label">
+        ✧ A LITTLE SURPRISE FOR YOU BABEEEEE! ✧
+    </div>
+
+    <h1>Happy New Year ♡</h1>
+
+    <div class="subtitle">
+        I wishes you all the happiness in the World especially ME But If I am the Problem :((
+    </div>
+
+    <div class="envelope-area" onclick="openLetter()">
+        <div class="envelope" id="envelope"></div>
+        <div class="envelope-text">
+            ♡ Tap the little envelope to open Pov Measssssss Bong!♡ 
+        </div>
+    </div>
+
+    <div class="letter" id="letter">
+
+        <h2>Dear You, ♡</h2>
+
+        <div class="divider">✧･ﾟ: *✧･ﾟ:* ♡ *:･ﾟ✧*:･ﾟ✧</div>
+
+        <p>
+        As we step into another year, I genuinely wish nothing but
+        the best for you. I hope this year brings you endless
+        happiness, good health, success, and countless beautiful
+        moments. I hope you do well in your studies, achieve
+        everything you're working towards, and find nothing but
+        good opportunities and wonderful experiences at your
+        workplace.
+        </p>
+
+        <p>
+        I hope you always stay safe wherever you go, meet more
+        genuine people who care about you, and have people around
+        you who bring you happiness rather than disappointment.
+        I hope you have plenty of money, never have to worry too
+        much about your needs, and get to enjoy the little things
+        in life without constantly stressing over everything.
+        </p>
+
+        <p>
+        Most importantly, I hope life becomes a little easier
+        for you. I hope you have less pressure from your family,
+        less stress from the people around you, and more time
+        to focus on yourself and the things that make you happy.
+        And especially, I hope I won't be another reason for you
+        to feel pressured, hurt, or upset.
+        </p>
+
+        <p>
+        I know there have been times when my words and actions
+        made you sad, and I know I haven't always treated you
+        the way you deserved. I'm not writing this to ask for
+        forgiveness or expect anything from you. I just genuinely
+        want you to be happy. You deserve peace, kindness, love,
+        and a life filled with good things.
+        </p>
+
+        <p>
+        Whatever this new year brings, I hope it treats you
+        gently. Keep studying hard, keep chasing your dreams,
+        take good care of yourself, and never forget that you
+        deserve to be happy. I sincerely wish you a beautiful
+        year ahead.
+        </p>
+
+        <div class="divider">♡ ♡ ♡</div>
+
+        <div class="closing">
+            May this year be kind to you Babe.
+        </div>
+
+        <div class="signature">
+            WITH ALL MY SINCERE WISHES ♡
+        </div>
+
+        <div class="final-note">
+            <strong>One little reminder...</strong>
+            <br>
+            You deserve happiness, peaceful days,
+            genuine smiles and beautiful things.
+            <br>
+            Never stop believing in yourself na My Besdong. ♡
+        </div>
+
+    </div>
+
+    <div class="footer">
+        MADE WITH A LITTLE LOVE & A WHOLE LOT OF HEARTS ♡
+    </div>
+
+</div>
+
+<script>
+
+// Open the letter
+function openLetter() {
+    const letter = document.getElementById("letter");
+    const envelope = document.getElementById("envelope");
+
+    if (letter.classList.contains("show")) return;
+
+    envelope.classList.add("open");
+    letter.classList.add("show");
+
+    setTimeout(() => {
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }, 300);
+
+    // Heart celebration
+    for (let i = 0; i < 35; i++) {
+        setTimeout(createHeart, i * 80);
+    }
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+
+    const symbols = ["♡", "♥", "💕", "💗", "💖", "🌸"];
+    heart.className = "float";
+    heart.innerHTML =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 12000);
+}
+
+// Background sparkles
+function createSparkle() {
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✦";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    sparkle.style.fontSize = (8 + Math.random() * 12) + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 4000);
+}
+
+setInterval(createHeart, 650);
+setInterval(createSparkle, 500);
+
+</script>
+
+</body>
+</html>
